@@ -1,0 +1,66 @@
+<?php
+// Detecta qué sección mostrar (inicialmente solo 'inicio')
+$pagina = isset($_GET['p']) ? $_GET['p'] : 'inicio';
+?>
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Para Mi Amor 💙</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="<?php echo $pagina === 'inicio' ? 'fondo-romantico' : 'fondo-carta'; ?>">
+
+    <!-- 🎵 Música desde el inicio -->
+    <audio id="musica" autoplay loop>
+        <source src="assets/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 🔐 LOGIN (solo aparece una vez) -->
+    <div id="login" class="login-box">
+        <h2>Ingresa la fecha especial 💙</h2>
+
+        <input type="password" id="password" placeholder="DD-MM-AA" required>
+        <button onclick="validar()">Entrar</button>
+        <p id="error" class="error"></p>
+    </div>
+
+    <!-- 📌 Todo el contenido se oculta hasta que entren -->
+    <div id="contenido">
+        <div id="pagina-contenido">
+            <?php if ($pagina === 'inicio') : ?>
+
+                <!-- ======================= -->
+                <!--      MENÚ PRINCIPAL     -->
+                <!-- ======================= -->
+                <div class="contenedor-menu">
+                    <h1 class="titulo-menu">Para el mejor novio 💙</h1>
+
+                    <button id="botonTeAmo" class="btn-amo">Presióname</button>
+
+                    <a href="#" id="btn-carta" class="btn-carta">Ver Carta 💌</a>
+                </div>
+
+            <?php endif; ?>
+        </div>
+    </div> <!-- cierre de contenido -->
+
+    <script src="script.js"></script>
+
+    <script>
+        // Al cargar la página, verificar si ya hay acceso
+        window.addEventListener("DOMContentLoaded", () => {
+            if (sessionStorage.getItem("acceso") === "ok") {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("contenido").style.display = "block";
+            } else {
+                document.getElementById("login").style.display = "block";
+                document.getElementById("contenido").style.display = "none";
+            }
+        });
+    </script>
+</body>
+
+</html>
